@@ -1,0 +1,24 @@
+# AI Support Ticket API
+
+A REST API that creates support tickets and replies to them using Google Gemini.
+
+**Live demo:** https://support-agent1.onrender.com/docs
+(The first request may take about a minute on the free plan.)
+
+## Tech stack
+Python, FastAPI, Pydantic, Gemini API, Render
+
+## Endpoints
+- `GET /health` checks that the server is running
+- `POST /tickets` creates a ticket and returns an AI reply
+- `GET /tickets` lists all tickets
+
+## Run locally
+1. `pip install -r requirements.txt`
+2. Create a `.env` file containing `GEMINI_API_KEY=your_key`
+3. `uvicorn main:app --reload`
+
+Do not commit the `.env` file.
+
+## Limitations
+Tickets are stored in memory and are lost when the server restarts.
