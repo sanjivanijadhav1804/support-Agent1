@@ -5,7 +5,7 @@ class AIservice:
         self.Client = genai.Client()
     
     def generate_reply(self, prompt):
-        response = self.Client.models.generate_content(model = "gemini-2.5-flash",contents = prompt)
+        response = self.Client.models.generate_content(model = "gemini-3.5-flash-lite",contents = prompt)
         return response.text 
         
     
