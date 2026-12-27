@@ -14,13 +14,18 @@ tickets_db = []
 app = FastAPI(title="AI App")
 
 
+@app.get("/")
+def home():
+    return {"msg": "Support Agent API is running. Open /docs to try it."}
+
+
 @app.get("/health")
 def health():
     return {"msg": "Backend is Running"}
 
 
 @app.post("/tickets")
-def tickets(ticket: Ticket):
+def tickets(ticket: Ticketcreate):
     tickets_id = len(tickets_db) + 1
 
     prompt = f"""
